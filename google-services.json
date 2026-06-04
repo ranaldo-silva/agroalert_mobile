@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "201844845644",
+    "project_id": "agroalert-2ca7a",
+    "storage_bucket": "agroalert-2ca7a.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:201844845644:android:0c4a2009727dfeeca2d8e9",
+        "android_client_info": {
+          "package_name": "br.com.fiap.agroalert"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCsOugOFXzrd_zfgqVZUx5ZM3k9zY8Oi0s"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:201844845644:android:1fabe66888d9f40aa2d8e9",
+        "android_client_info": {
+          "package_name": "com.company.agroalert"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCsOugOFXzrd_zfgqVZUx5ZM3k9zY8Oi0s"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
