@@ -1,0 +1,158 @@
+import React, { useState } from 'react';
+import { View, ScrollView, Text, StyleSheet, TouchableOpacity, Image } from 'react-native';
+import { Feather } from '@expo/vector-icons';
+import { useAuth } from '@/features/auth/useAuth';
+import { Input } from '@/components/ui/Input';
+import { Button } from '@/components/ui/Button';
+import { router } from 'expo-router';
+import { Colors } from '@/types';
+import { getFirebaseErrorMessage } from '@/utils/firebaseErrors';
+import Toast from 'react-native-toast-message';
+
+export default function SignupScreen() {
+  const { register } = useAuth();
+  const [nome, setNome] = useState('');
+  const [email, setEmail] = useState('');
+  const [telefone, setTelefone] = useState('');
+  const [senha, setSenha] = useState('');
+  const [confirmarSenha, setConfirmarSenha] = useState('');
+  
+  const [showPassword, setShowPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+  const [loading, setLoading] = useState(false);
+
+  const isFormValid = nome.length > 0 && email.length > 0 && senha.length >= 6 && senha === confirmarSenha;
+
+  async function handleSignup() {
+    if (!isFormValid) return;
+    setLoading(true);
+    try {
+      await register(nome, email, senha, telefone);
+    } catch (e: any) {
+      Toast.show({ type: 'error', text1: 'Erro no cadastro', text2: getFirebaseErrorMessage(e) });
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  return (
+    <View style={styles.container}>
+      <View style={styles.header}>
+        <View style={styles.headerTop}>
+          <TouchableOpacity style={styles.backButton} onPress={() => router.back()}>
+            <Feather name="arrow-left" size={16} color={Colors.white} />
+            <Text style={styles.backText}>Voltar</Text>
+          </TouchableOpacity>
+          <View style={styles.logoBadgeSmall}>
+            <Image source={require('../assets/icon.png')} style={styles.logoImageSmall} />
+          </View>
+        </View>
+        
+        <Text style={styles.title}>Criar Conta</Text>
+        <Text style={styles.subtitle}>Preencha seus dados para se cadastrar</Text>
+      </View>
+
+      <ScrollView style={styles.formContainer} contentContainerStyle={styles.formContent}>
+        <Input 
+          label="Nome completo" 
+          value={nome} 
+          onChangeText={setNome} 
+          placeholder="João da Silva"
+          leftIcon="user"
+        />
+        <Input 
+          label="E-mail" 
+          value={email} 
+          onChangeText={setEmail} 
+          autoCapitalize="none" 
+          keyboardType="email-address" 
+          textContentType="emailAddress"
+          autoComplete="email"
+          placeholder="seu@email.com"
+          leftIcon="mail"
+        />
+        <Input 
+          label="Telefone" 
+          value={telefone} 
+          onChangeText={setTelefone} 
+          keyboardType="phone-pad" 
+          textContentType="telephoneNumber"
+          autoComplete="tel"
+          placeholder="(11) 99999-9999"
+          leftIcon="phone"
+        />
+        <Input 
+          label="Senha" 
+          value={senha} 
+          onChangeText={setSenha} 
+          secureTextEntry={!showPassword} 
+          placeholder="********"
+          leftIcon="feather"
+          rightIcon={showPassword ? "eye-off" : "eye"}
+          onRightIconPress={() => setShowPassword(!showPassword)}
+        />
+        <Input 
+          label="Confirmar senha" 
+          value={confirmarSenha} 
+          onChangeText={setConfirmarSenha} 
+          secureTextEntry={!showConfirmPassword} 
+          placeholder="********"
+          leftIcon="feather"
+          rightIcon={showConfirmPassword ? "eye-off" : "eye"}
+          onRightIconPress={() => setShowConfirmPassword(!showConfirmPassword)}
+        />
+        
+        <View style={styles.buttonContainer}>
+          <Button 
+            title="Criar Conta" 
+            onPress={handleSignup} 
+            loading={loading} 
+            disabled={!isFormValid}
+          />
+        </View>
+      </ScrollView>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: { flex: 1, backgroundColor: Colors.gray1 },
+  header: { 
+    backgroundColor: Colors.primary,
+    paddingTop: 60,
+    paddingHorizontal: 24,
+    paddingBottom: 40,
+    borderBottomLeftRadius: 32,
+    borderBottomRightRadius: 32,
+  },
+  headerTop: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 24 },
+  logoBadgeSmall: {
+    width: 46,
+    height: 46,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.15,
+    shadowRadius: 4,
+    elevation: 4,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderRadius: 12,
+    overflow: 'hidden',
+  },
+  logoImageSmall: { width: 46, height: 46, resizeMode: 'cover' },
+  backButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: 'rgba(255, 255, 255, 0.2)',
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+    borderRadius: 16,
+    gap: 4
+  },
+  backText: { color: Colors.white, fontWeight: 'bold', fontSize: 14 },
+  title: { color: Colors.white, fontSize: 28, fontWeight: 'bold', marginBottom: 8 },
+  subtitle: { color: Colors.light, fontSize: 14 },
+  formContainer: { flex: 1 },
+  formContent: { padding: 24, paddingBottom: 48 },
+  buttonContainer: { marginTop: 16 },
+});
