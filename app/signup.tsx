@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { View, ScrollView, Text, StyleSheet, TouchableOpacity, Image } from 'react-native';
+import { View, ScrollView, Text, StyleSheet, TouchableOpacity, Image, KeyboardAvoidingView, Platform } from 'react-native';
 import { Feather } from '@expo/vector-icons';
 import { useAuth } from '@/features/auth/useAuth';
 import { Input } from '@/components/ui/Input';
@@ -36,7 +36,10 @@ export default function SignupScreen() {
   }
 
   return (
-    <View style={styles.container}>
+    <KeyboardAvoidingView 
+      style={styles.container} 
+      behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+    >
       <View style={styles.header}>
         <View style={styles.headerTop}>
           <TouchableOpacity style={styles.backButton} onPress={() => router.back()}>
@@ -87,7 +90,7 @@ export default function SignupScreen() {
           onChangeText={setSenha} 
           secureTextEntry={!showPassword} 
           placeholder="********"
-          leftIcon="feather"
+          leftIcon="lock"
           rightIcon={showPassword ? "eye-off" : "eye"}
           onRightIconPress={() => setShowPassword(!showPassword)}
         />
@@ -97,7 +100,7 @@ export default function SignupScreen() {
           onChangeText={setConfirmarSenha} 
           secureTextEntry={!showConfirmPassword} 
           placeholder="********"
-          leftIcon="feather"
+          leftIcon="lock"
           rightIcon={showConfirmPassword ? "eye-off" : "eye"}
           onRightIconPress={() => setShowConfirmPassword(!showConfirmPassword)}
         />
@@ -111,7 +114,7 @@ export default function SignupScreen() {
           />
         </View>
       </ScrollView>
-    </View>
+    </KeyboardAvoidingView>
   );
 }
 

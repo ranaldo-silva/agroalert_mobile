@@ -8,8 +8,8 @@
     "icon": "./assets/icon.png",
     "splash": {
       "image": "./assets/splash.png",
-      "backgroundColor": "#FFFFFF",
-      "resizeMode": "contain"
+      "backgroundColor": "#1B5E20",
+      "resizeMode": "cover"
     },
     "ios": {
       "supportsTablet": false,

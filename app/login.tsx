@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { View, Text, StyleSheet, TouchableOpacity, Image } from 'react-native';
+import { View, Text, StyleSheet, TouchableOpacity, Image, KeyboardAvoidingView, Platform, ScrollView } from 'react-native';
 import { Feather } from '@expo/vector-icons';
 import { useAuth } from '@/features/auth/useAuth';
 import { Input } from '@/components/ui/Input';
@@ -31,53 +31,58 @@ export default function LoginScreen() {
   }
 
   return (
-    <View style={styles.container}>
-      <View style={styles.header}>
-        <View style={styles.logoBadge}>
-          <Image source={require('../assets/icon.png')} style={styles.logoImage} />
+    <KeyboardAvoidingView 
+      style={styles.container}
+      behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+    >
+      <ScrollView contentContainerStyle={{ flexGrow: 1 }} keyboardShouldPersistTaps="handled">
+        <View style={styles.header}>
+          <View style={styles.logoBadge}>
+            <Image source={require('../assets/icon.png')} style={styles.logoImage} />
+          </View>
+          <Text style={styles.title}>Bem-vindo de volta,{'\n'}Agricultor!</Text>
+          <Text style={styles.subtitle}>Acesse sua conta para ver os alertas</Text>
         </View>
-        <Text style={styles.title}>Bem-vindo de volta,{'\n'}Agricultor!</Text>
-        <Text style={styles.subtitle}>Acesse sua conta para ver os alertas</Text>
-      </View>
-      
-      <View style={styles.form}>
-        <Input 
-          label="E-mail" 
-          value={email} 
-          onChangeText={setEmail} 
-          autoCapitalize="none" 
-          keyboardType="email-address"
-          leftIcon="user"
-          placeholder="seu@email.com"
-        />
-        <Input 
-          label="Senha" 
-          value={senha} 
-          onChangeText={setSenha} 
-          secureTextEntry={!showPassword}
-          leftIcon="feather"
-          rightIcon={showPassword ? "eye-off" : "eye"}
-          onRightIconPress={() => setShowPassword(!showPassword)}
-          placeholder="********"
-        />
         
-        <View style={styles.buttonContainer}>
-          <Button 
-            title="Entrar" 
-            onPress={handleLogin} 
-            loading={loading} 
-            disabled={!isFormValid}
+        <View style={styles.form}>
+          <Input 
+            label="E-mail" 
+            value={email} 
+            onChangeText={setEmail} 
+            autoCapitalize="none" 
+            keyboardType="email-address"
+            leftIcon="user"
+            placeholder="seu@email.com"
           />
-        </View>
+          <Input 
+            label="Senha" 
+            value={senha} 
+            onChangeText={setSenha} 
+            secureTextEntry={!showPassword}
+            leftIcon="lock"
+            rightIcon={showPassword ? "eye-off" : "eye"}
+            onRightIconPress={() => setShowPassword(!showPassword)}
+            placeholder="********"
+          />
+          
+          <View style={styles.buttonContainer}>
+            <Button 
+              title="Entrar" 
+              onPress={handleLogin} 
+              loading={loading} 
+              disabled={!isFormValid}
+            />
+          </View>
 
-        <View style={styles.footer}>
-          <Text style={styles.noAccountText}>Não tem conta? </Text>
-          <TouchableOpacity onPress={() => router.push('/signup')}>
-            <Text style={styles.signupText}>Cadastre-se</Text>
-          </TouchableOpacity>
+          <View style={styles.footer}>
+            <Text style={styles.noAccountText}>Não tem conta? </Text>
+            <TouchableOpacity onPress={() => router.push('/signup')}>
+              <Text style={styles.signupText}>Cadastre-se</Text>
+            </TouchableOpacity>
+          </View>
         </View>
-      </View>
-    </View>
+      </ScrollView>
+    </KeyboardAvoidingView>
   );
 }
 
