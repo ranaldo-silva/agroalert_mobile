@@ -22,7 +22,7 @@ export default function Index() {
     return (
       <View style={styles.container}>
       <View style={styles.logoBadge}>
-          <Image source={require('../assets/icon.png')} style={styles.logoImage} />
+          <Image source={require('../assets/logo.png')} style={styles.logoImage} />
         </View>
         <Text style={styles.subtitle}>Sistema de Alertas Climáticos</Text>
         <Animated.View style={[styles.loadingDots, { opacity: fadeAnim }]}>
@@ -56,12 +56,15 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     borderRadius: 32,
-    overflow: 'hidden',
   },
   logoImage: {
     width: 130,
     height: 130,
-    resizeMode: 'cover',
+    resizeMode: 'contain',
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 6 },
+    shadowOpacity: 0.3,
+    shadowRadius: 8,
   },
   subtitle: {
     color: Colors.light,

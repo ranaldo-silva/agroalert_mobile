@@ -34,6 +34,11 @@ export function getFirebaseErrorMessage(error: any): string {
 
   // Fallback: se tiver uma mensagem legível, usa ela
   if (typeof error?.message === 'string' && error.message.length < 120) {
+    const msg = error.message.toLowerCase();
+    // Interceptar erros comuns do fetch (quando a API está fora do ar ou há erro de CORS)
+    if (msg.includes('failed to fetch') || msg.includes('network request failed')) {
+      return 'Não foi possível conectar ao servidor. Verifique se a API está rodando.';
+    }
     return error.message;
   }
 

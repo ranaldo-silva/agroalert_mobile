@@ -5,11 +5,11 @@
     "version": "1.0.0",
     "orientation": "portrait",
     "userInterfaceStyle": "light",
-    "icon": "./assets/icon.png",
+    "icon": "./assets/logo.png",
     "splash": {
-      "image": "./assets/splash.png",
-      "backgroundColor": "#1B5E20",
-      "resizeMode": "cover"
+      "image": "./assets/logo.png",
+      "backgroundColor": "#FFFFFF",
+      "resizeMode": "contain"
     },
     "ios": {
       "supportsTablet": false,
@@ -17,8 +17,13 @@
     },
     "android": {
       "adaptiveIcon": {
-        "foregroundImage": "./assets/icon.png",
+        "foregroundImage": "./assets/logo.png",
         "backgroundColor": "#FFFFFF"
+      },
+      "splash": {
+        "image": "./assets/logo.png",
+        "backgroundColor": "#FFFFFF",
+        "resizeMode": "contain"
       },
       "package": "br.com.fiap.agroalert",
       "googleServicesFile": "./google-services.json",
@@ -27,12 +32,13 @@
         "VIBRATE",
         "POST_NOTIFICATIONS"
       ],
+      "softwareKeyboardLayoutMode": "resize",
       "useNextNotificationsApi": true
     },
     "web": {
       "bundler": "metro",
       "output": "single",
-      "favicon": "./assets/favicon.png"
+      "favicon": "./assets/logo.png"
     },
     "plugins": [
       "expo-router",

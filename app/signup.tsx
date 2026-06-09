@@ -9,6 +9,10 @@ import { Colors } from '@/types';
 import { getFirebaseErrorMessage } from '@/utils/firebaseErrors';
 import Toast from 'react-native-toast-message';
 
+/**
+ * TELA DE CADASTRO
+ * Permite que um novo agricultor crie sua conta.
+ */
 export default function SignupScreen() {
   const { register } = useAuth();
   const [nome, setNome] = useState('');
@@ -21,6 +25,7 @@ export default function SignupScreen() {
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [loading, setLoading] = useState(false);
 
+  // Validação em tempo real: o botão de Criar Conta só é ativado se os campos estiverem preenchidos e as senhas baterem
   const isFormValid = nome.length > 0 && email.length > 0 && senha.length >= 6 && senha === confirmarSenha;
 
   async function handleSignup() {
@@ -40,78 +45,84 @@ export default function SignupScreen() {
       style={styles.container} 
       behavior={Platform.OS === 'ios' ? 'padding' : undefined}
     >
-      <View style={styles.header}>
-        <View style={styles.headerTop}>
-          <TouchableOpacity style={styles.backButton} onPress={() => router.back()}>
-            <Feather name="arrow-left" size={16} color={Colors.white} />
-            <Text style={styles.backText}>Voltar</Text>
-          </TouchableOpacity>
-          <View style={styles.logoBadgeSmall}>
-            <Image source={require('../assets/icon.png')} style={styles.logoImageSmall} />
+      <ScrollView 
+        contentContainerStyle={{ flexGrow: 1, paddingBottom: 100 }} 
+        keyboardShouldPersistTaps="handled"
+        showsVerticalScrollIndicator={false}
+      >
+        <View style={styles.header}>
+          <View style={styles.headerTop}>
+            <TouchableOpacity style={styles.backButton} onPress={() => router.back()}>
+              <Feather name="arrow-left" size={16} color={Colors.white} />
+              <Text style={styles.backText}>Voltar</Text>
+            </TouchableOpacity>
           </View>
+          <View style={styles.logoBadge}>
+            <Image source={require('../assets/logo.png')} style={styles.logoImage} />
+          </View>
+          
+          <Text style={styles.title}>Criar Conta</Text>
+          <Text style={styles.subtitle}>Preencha seus dados para se cadastrar</Text>
         </View>
-        
-        <Text style={styles.title}>Criar Conta</Text>
-        <Text style={styles.subtitle}>Preencha seus dados para se cadastrar</Text>
-      </View>
 
-      <ScrollView style={styles.formContainer} contentContainerStyle={styles.formContent}>
-        <Input 
-          label="Nome completo" 
-          value={nome} 
-          onChangeText={setNome} 
-          placeholder="João da Silva"
-          leftIcon="user"
-        />
-        <Input 
-          label="E-mail" 
-          value={email} 
-          onChangeText={setEmail} 
-          autoCapitalize="none" 
-          keyboardType="email-address" 
-          textContentType="emailAddress"
-          autoComplete="email"
-          placeholder="seu@email.com"
-          leftIcon="mail"
-        />
-        <Input 
-          label="Telefone" 
-          value={telefone} 
-          onChangeText={setTelefone} 
-          keyboardType="phone-pad" 
-          textContentType="telephoneNumber"
-          autoComplete="tel"
-          placeholder="(11) 99999-9999"
-          leftIcon="phone"
-        />
-        <Input 
-          label="Senha" 
-          value={senha} 
-          onChangeText={setSenha} 
-          secureTextEntry={!showPassword} 
-          placeholder="********"
-          leftIcon="lock"
-          rightIcon={showPassword ? "eye-off" : "eye"}
-          onRightIconPress={() => setShowPassword(!showPassword)}
-        />
-        <Input 
-          label="Confirmar senha" 
-          value={confirmarSenha} 
-          onChangeText={setConfirmarSenha} 
-          secureTextEntry={!showConfirmPassword} 
-          placeholder="********"
-          leftIcon="lock"
-          rightIcon={showConfirmPassword ? "eye-off" : "eye"}
-          onRightIconPress={() => setShowConfirmPassword(!showConfirmPassword)}
-        />
-        
-        <View style={styles.buttonContainer}>
-          <Button 
-            title="Criar Conta" 
-            onPress={handleSignup} 
-            loading={loading} 
-            disabled={!isFormValid}
+        <View style={styles.formContent}>
+          <Input 
+            label="Nome completo" 
+            value={nome} 
+            onChangeText={setNome} 
+            placeholder="João da Silva"
+            leftIcon="user"
           />
+          <Input 
+            label="E-mail" 
+            value={email} 
+            onChangeText={setEmail} 
+            autoCapitalize="none" 
+            keyboardType="email-address" 
+            textContentType="emailAddress"
+            autoComplete="email"
+            placeholder="seu@email.com"
+            leftIcon="mail"
+          />
+          <Input 
+            label="Telefone" 
+            value={telefone} 
+            onChangeText={setTelefone} 
+            keyboardType="phone-pad" 
+            textContentType="telephoneNumber"
+            autoComplete="tel"
+            placeholder="(11) 99999-9999"
+            leftIcon="phone"
+          />
+          <Input 
+            label="Senha" 
+            value={senha} 
+            onChangeText={setSenha} 
+            secureTextEntry={!showPassword} 
+            placeholder="********"
+            leftIcon="lock"
+            rightIcon={showPassword ? "eye-off" : "eye"}
+            onRightIconPress={() => setShowPassword(!showPassword)}
+          />
+          <Input 
+            label="Confirmar senha" 
+            value={confirmarSenha} 
+            onChangeText={setConfirmarSenha} 
+            secureTextEntry={!showConfirmPassword} 
+            placeholder="********"
+            leftIcon="lock"
+            rightIcon={showConfirmPassword ? "eye-off" : "eye"}
+            onRightIconPress={() => setShowConfirmPassword(!showConfirmPassword)}
+          />
+          
+          <View style={styles.buttonContainer}>
+            <Button 
+              title="Criar Conta" 
+              onPress={handleSignup} 
+              loading={loading} 
+              disabled={!isFormValid}
+            />
+          </View>
         </View>
       </ScrollView>
     </KeyboardAvoidingView>
@@ -128,21 +139,30 @@ const styles = StyleSheet.create({
     borderBottomLeftRadius: 32,
     borderBottomRightRadius: 32,
   },
-  headerTop: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 24 },
-  logoBadgeSmall: {
-    width: 46,
-    height: 46,
+  headerTop: { flexDirection: 'row', justifyContent: 'flex-start', alignItems: 'center', marginBottom: 12 },
+  logoBadge: {
+    width: 90,
+    height: 90,
+    alignSelf: 'center',
+    marginBottom: 20,
     shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
+    shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.15,
-    shadowRadius: 4,
-    elevation: 4,
+    shadowRadius: 8,
+    elevation: 6,
     alignItems: 'center',
     justifyContent: 'center',
-    borderRadius: 12,
-    overflow: 'hidden',
+    borderRadius: 24,
   },
-  logoImageSmall: { width: 46, height: 46, resizeMode: 'cover' },
+  logoImage: { 
+    width: 90, 
+    height: 90, 
+    resizeMode: 'contain',
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.3,
+    shadowRadius: 5,
+  },
   backButton: {
     flexDirection: 'row',
     alignItems: 'center',

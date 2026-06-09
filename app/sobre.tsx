@@ -14,7 +14,7 @@ export default function SobreScreen() {
           <Feather name="arrow-left" size={24} color={Colors.white} />
         </TouchableOpacity>
         <View style={styles.logoBadge}>
-          <Image source={require('../assets/icon.png')} style={styles.logoImage} />
+          <Image source={require('../assets/logo.png')} style={styles.logoImage} />
         </View>
         <Text style={styles.heroSub}>Versão {VERSION}</Text>
       </LinearGradient>
@@ -87,9 +87,16 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     borderRadius: 24,
-    overflow: 'hidden',
   },
-  logoImage: { width: 100, height: 100, resizeMode: 'cover' },
+  logoImage: { 
+    width: 100, 
+    height: 100, 
+    resizeMode: 'contain',
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.3,
+    shadowRadius: 5,
+  },
   heroSub: { color: Colors.light, fontSize: 16 },
   content: { padding: S.lg, gap: S.md },
   card: { backgroundColor: Colors.white, padding: S.md, borderRadius: R.md, elevation: 1 },

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { View, Text, StyleSheet, TouchableOpacity, Image, KeyboardAvoidingView, Platform, ScrollView } from 'react-native';
+import { View, Text, StyleSheet, TouchableOpacity, Image, KeyboardAvoidingView, ScrollView, Platform } from 'react-native';
 import { Feather } from '@expo/vector-icons';
 import { useAuth } from '@/features/auth/useAuth';
 import { Input } from '@/components/ui/Input';
@@ -9,6 +9,12 @@ import { Colors } from '@/types';
 import { getFirebaseErrorMessage } from '@/utils/firebaseErrors';
 import Toast from 'react-native-toast-message';
 
+/**
+ * TELA DE LOGIN
+ * Tela inicial caso o usuário não esteja logado.
+ * Usa um KeyboardAvoidingView + ScrollView para garantir que o teclado do celular
+ * nunca cubra os campos de e-mail e senha ao digitar.
+ */
 export default function LoginScreen() {
   const { login } = useAuth();
   const [email, setEmail] = useState('');
@@ -16,14 +22,18 @@ export default function LoginScreen() {
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
 
+  // O botão de entrar só fica clicável se o cara digitou email e senha
   const isFormValid = email.length > 0 && senha.length > 0;
 
   async function handleLogin() {
     if (!isFormValid) return;
     setLoading(true);
     try {
+      // Chama a função central do nosso AuthContext
       await login(email, senha);
     } catch (e: any) {
+      // Se der erro (ex: senha errada), traduzimos o erro técnico do Firebase
+      // para uma mensagem amigável (Toast) no topo da tela.
       Toast.show({ type: 'error', text1: 'Erro no login', text2: getFirebaseErrorMessage(e) });
     } finally {
       setLoading(false);
@@ -38,7 +48,7 @@ export default function LoginScreen() {
       <ScrollView contentContainerStyle={{ flexGrow: 1 }} keyboardShouldPersistTaps="handled">
         <View style={styles.header}>
           <View style={styles.logoBadge}>
-            <Image source={require('../assets/icon.png')} style={styles.logoImage} />
+            <Image source={require('../assets/logo.png')} style={styles.logoImage} />
           </View>
           <Text style={styles.title}>Bem-vindo de volta,{'\n'}Agricultor!</Text>
           <Text style={styles.subtitle}>Acesse sua conta para ver os alertas</Text>
@@ -109,9 +119,16 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     borderRadius: 24,
-    overflow: 'hidden',
   },
-  logoImage: { width: 90, height: 90, resizeMode: 'cover' },
+  logoImage: { 
+    width: 90, 
+    height: 90, 
+    resizeMode: 'contain',
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.3,
+    shadowRadius: 5,
+  },
   title: { color: Colors.white, fontSize: 28, fontWeight: 'bold', marginBottom: 8 },
   subtitle: { color: Colors.light, fontSize: 14 },
   form: { flex: 1, padding: 24, backgroundColor: Colors.gray1 },

@@ -1,14 +1,48 @@
 import React from 'react';
-import { View, Text, StyleSheet } from 'react-native';
+import { View, Text, StyleSheet, Alert, Platform } from 'react-native';
 import { useLocalSearchParams, router } from 'expo-router';
 import { Propriedade, Colors, S } from '@/types';
 import { Button } from '@/components/ui/Button';
+import { useDeletarPropriedade } from '@/features/propriedades/usePropriedades';
 
 export default function PropriedadeDetalheScreen() {
   const { data } = useLocalSearchParams<{ data: string }>();
   const propriedade: Propriedade | null = data ? JSON.parse(data) : null;
+  const { mutate: deletarPropriedade, isPending: isDeleting } = useDeletarPropriedade();
 
   if (!propriedade) return <Text>Propriedade não encontrada</Text>;
+
+  const handleExcluir = () => {
+    if (Platform.OS === 'web') {
+      if (window.confirm("Tem certeza que deseja excluir esta fazenda? Esta ação não pode ser desfeita.")) {
+        deletarPropriedade(propriedade.id, {
+          onSuccess: () => {
+            router.replace('/propriedades');
+          }
+        });
+      }
+      return;
+    }
+
+    Alert.alert(
+      "Excluir Fazenda",
+      "Tem certeza que deseja excluir esta fazenda? Esta ação não pode ser desfeita.",
+      [
+        { text: "Cancelar", style: "cancel" },
+        { 
+          text: "Excluir", 
+          style: "destructive", 
+          onPress: () => {
+            deletarPropriedade(propriedade.id, {
+              onSuccess: () => {
+                router.replace('/propriedades');
+              }
+            });
+          }
+        }
+      ]
+    );
+  };
 
   return (
     <View style={styles.container}>
@@ -22,8 +56,14 @@ export default function PropriedadeDetalheScreen() {
         <Text style={styles.info}>Lat: {propriedade.lat}</Text>
         <Text style={styles.info}>Lon: {propriedade.lon}</Text>
         
-        <View style={{ marginTop: S.xl }}>
+        <View style={{ marginTop: S.xl, gap: S.md }}>
           <Button title="Editar" onPress={() => router.push({ pathname: '/propriedade-form', params: { data } })} />
+          <Button 
+            title="Excluir Fazenda" 
+            onPress={handleExcluir} 
+            loading={isDeleting}
+            style={{ backgroundColor: Colors.danger }}
+          />
         </View>
       </View>
     </View>
